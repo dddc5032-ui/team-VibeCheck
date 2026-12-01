@@ -30,9 +30,8 @@
 
 * **Отчёт по работе:** `practical-works/practical-work-06/report.md`
 
-* **Исходный код работающего прототипа:** `practical-works/practical-work-06/src/index.html` *(для запуска достаточно открыть файл в браузере или через GitHub Pages / Raw Preview)*
-
-* **Скриншоты экранов прототипа:** `practical-works/practical-work-06/assets/`
+* **Исходный код работающего прототипа:** `[Открыть прототип VibeCheck Travel](https://dddc5032-ui.github.io/team-VibeCheck/practical-works/practical-work-06/src/)`
+* **Исходный код в репозитории:** `[practical-work-06/src/index.html](./src/index.html)`
 
 ## 3. Перечень реализованных функций и проверка соответствия ФТ
 
