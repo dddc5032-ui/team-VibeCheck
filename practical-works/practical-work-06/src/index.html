@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Отдохни — подбор мест отдыха</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f9fb;--card:#fff;--ink:#12273d;--mut:#4a5f73;--navy:#12355b;--teal:#6ccfdd;--tealD:#0b6f80;--line:#cfdde6;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1b29;--card:#162a3d;--ink:#e8f1f7;--mut:#a9bccb;--navy:#8fd9e6;--tealD:#7bdcea;--line:#2c4358;--on:#0e1b29}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Onest,system-ui,sans-serif}
+header{background:var(--navy);color:var(--on);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.bar{max-width:1100px;margin:auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.logo{font-weight:800;font-size:24px;color:var(--on);text-decoration:none;margin-right:auto}
+nav a{color:var(--on);text-decoration:none;padding:8px 6px;font-weight:600;border-bottom:3px solid transparent}nav a.on,nav a:hover{border-color:var(--teal)}
+main{max-width:1100px;margin:auto;padding:20px 16px 60px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:.2em 0}h2{font-size:26px;margin:1.4em 0 .5em}h3{margin:.2em 0}
+.btn{display:inline-block;background:var(--tealD);color:#fff;border:0;border-radius:12px;padding:14px 22px;font:600 18px Onest,sans-serif;cursor:pointer;text-decoration:none}
+.btn.big{font-size:22px;padding:18px 30px}.btn.alt{background:transparent;color:var(--tealD);border:2px solid var(--tealD)}.btn.sm{padding:8px 14px;font-size:16px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hero{background:linear-gradient(120deg,var(--navy),#1d6a85);color:#fff;border-radius:20px;padding:36px 28px}
+.hero .btn{background:var(--teal);color:#0b2233}
+input,select{font:inherit;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);max-width:100%}
+.search{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}.search input{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}.pic{height:130px;display:grid;place-items:center;font-size:56px;cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:30px;padding:8px 16px;font:600 17px Onest,sans-serif;cursor:pointer}.chip.on{background:var(--tealD);border-color:var(--tealD);color:#fff}
+.mut{color:var(--mut)}.price{font-weight:800;font-size:20px}.heart{background:none;border:0;font-size:28px;cursor:pointer;color:var(--tealD)}
+fieldset{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:14px 0;padding:16px}legend{font-weight:800;padding:0 8px}
+.steps{display:flex;gap:8px;flex-wrap:wrap}.steps span{padding:6px 14px;border-radius:20px;background:var(--tealD);color:#fff;font-weight:600}
+.cnt{display:inline-flex;align-items:center;gap:12px}.cnt button{width:44px;height:44px;border-radius:50%;border:2px solid var(--tealD);background:var(--card);color:var(--ink);font-size:24px;cursor:pointer}
+.tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}td,th{border:1px solid var(--line);padding:10px;text-align:left}
+.bar2{position:sticky;bottom:0;background:var(--navy);color:var(--on);padding:12px 16px;border-radius:12px;margin-top:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:var(--on);padding:12px 20px;border-radius:12px;z-index:9;max-width:90%}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0}
+label{display:block;margin:8px 0 4px;font-weight:600}.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+</style></head><body>
+<header><div class="bar"><a class="logo" href="#home">🧭 Отдохни</a><nav id="nav" class="row"></nav><span id="auth" class="row"></span></div></header>
+<main id="app"></main><div id="toast"></div>
+<script>
+const P=[
+{id:1,n:"Анталья",c:"Турция",t:["пляжный","семейный"],p:85000,r:4.6,rv:1240,cl:"тёплый",s:"лето",f:3.5,v:0,w:"24°C",e:"🏖️",g:"#f6a35c,#e5604e",d:"Песчаные пляжи, отели «всё включено» и аквапарки. Подходит для семей и спокойного отдыха."},
+{id:2,n:"Сочи",c:"Россия",t:["пляжный","семейный","санаторный","активный"],p:55000,r:4.4,rv:980,cl:"умеренный",s:"лето",f:2.5,v:0,w:"22°C",e:"🌴",g:"#5cc6a0,#1d7f8c",d:"Море, горы и санатории в одном месте. Не нужен загранпаспорт."},
+{id:3,n:"Казань",c:"Россия",t:["экскурсионный","семейный"],p:30000,r:4.7,rv:760,cl:"умеренный",s:"весна",f:1.5,v:0,w:"—",e:"🕌",g:"#7aa7e8,#3a4fa0",d:"Кремль, пешеходные улицы, татарская кухня. Короткий перелёт и недорогие отели."},
+{id:4,n:"Красная Поляна",c:"Россия",t:["горный","активный"],p:48000,r:4.7,rv:540,cl:"холодный",s:"зима",f:2.5,v:0,w:"—",e:"⛷️",g:"#9ec9f0,#456a9c",d:"Горнолыжные трассы, канатные дороги и летние тропы. Лучший сезон — зима."},
+{id:5,n:"Стамбул",c:"Турция",t:["экскурсионный"],p:60000,r:4.5,rv:1500,cl:"умеренный",s:"весна",f:3.2,v:0,w:"—",e:"🕍",g:"#e8a0b8,#7a3e78",d:"Мечети, базары и прогулки по Босфору. Много музеев и кафе."},
+{id:6,n:"Дубай",c:"ОАЭ",t:["пляжный","семейный","активный"],p:120000,r:4.5,rv:870,cl:"тёплый",s:"зима",f:5.5,v:0,w:"26°C",e:"🌆",g:"#f3cf6b,#c1783a",d:"Небоскрёбы, пляжи и парки развлечений. Зимой комфортно, летом очень жарко."},
+{id:7,n:"Кисловодск",c:"Россия",t:["санаторный"],p:42000,r:4.3,rv:410,cl:"умеренный",s:"лето",f:2.3,v:0,w:"—",e:"♨️",g:"#a8d58a,#3f8a5a",d:"Курортный парк, нарзан и санатории. Спокойный отдых для старшего поколения."},
+{id:8,n:"Тбилиси",c:"Грузия",t:["экскурсионный","горный"],p:52000,r:4.8,rv:690,cl:"умеренный",s:"осень",f:3,v:0,w:"—",e:"🍷",g:"#d9908a,#8a3a52",d:"Старый город, винные подвалы и поездки в горы. Виза для россиян не нужна."},
+{id:9,n:"Шарм-эш-Шейх",c:"Египет",t:["пляжный","активный"],p:78000,r:4.4,rv:1100,cl:"тёплый",s:"зима",f:4.5,v:0,w:"25°C",e:"🤿",g:"#58d0d8,#1b6aa8",d:"Коралловые рифы, дайвинг и тёплое море почти круглый год."},
+{id:10,n:"Алтай",c:"Россия",t:["горный","активный"],p:65000,r:4.8,rv:380,cl:"умеренный",s:"лето",f:4.5,v:0,w:"—",e:"🏔️",g:"#b3d9a0,#2f6e6a",d:"Горные озёра, Чуйский тракт и треккинг. Лучше ехать с подготовкой."}];
+const TYPES=["пляжный","горный","экскурсионный","активный","семейный","санаторный"],INTS=["кухня","музеи","дайвинг","тишина","шопинг"],CITIES=["Рязань","Москва","Санкт-Петербург","Казань","Екатеринбург"];
+const COLL={"Топ-10 на майские":p=>p.s!="зима","Куда поехать с детьми":p=>p.t.includes("семейный"),"Без визы":p=>!p.v};
+const REV=[["Мария","Всё понравилось, цены честные, детям было интересно."],["Сергей","Хорошее место. Лучше бронировать заранее."]];
+const MAYB=[["Майские праздники","Сочи или Казань"],["Бархатный сезон","Сочи, Кисловодск"],["Зимние каникулы","Красная Поляна"]];
+let S={fav:[],wish:[],cmp:[],user:null,cur:1,cat:"Все",ctry:"Все",srch:"",coll:"",ftab:"Избранное",ctab:"Профили путешественников",reg:false,
+ q:{types:[],ints:[],ad:2,kids:[],from:"Рязань",d1:"",d2:"",b1:30000,b2:120000},f:{b:250000,cl:"",fl:"",vz:false,se:""},
+ trips:[{d:"2027-05-01",n:"Майские в Сочи",who:"Семья",on:true,days:14}],prof:[{n:"Семья",ad:2,kids:[7],ints:["тишина"]}],hist:["Анталья, 2025"]};
+try{Object.assign(S,JSON.parse(localStorage.getItem("otd")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("otd",JSON.stringify({fav:S.fav,wish:S.wish,user:S.user,trips:S.trips,prof:S.prof}))}catch(e){}};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),money=n=>n.toLocaleString("ru-RU")+" ₽";
+const toast=m=>{const t=$("#toast");t.innerHTML=`<div class="toast" role="status">${esc(m)}</div>`;setTimeout(()=>t.innerHTML="",2400)};
+const go=h=>{location.hash=h};
+const NAV=[["quiz","Подбор"],["catalog","Каталог"],["calendar","Календарь"],["fav","Избранное"]];
+function card(p){const f=S.fav.includes(p.id),c=S.cmp.includes(p.id);return `<article class="card"><div class="pic" style="background:linear-gradient(135deg,${p.g})" onclick="openP(${p.id})" role="img" aria-label="${esc(p.n)}">${p.e}</div><div class="body"><div class="row sp"><h3>${p.n}</h3><button class="heart" onclick="tf(${p.id})" aria-label="${f?"Убрать из избранного":"Добавить в избранное"}">${f?"♥":"♡"}</button></div><span class="mut">${p.c} · ${p.t.join(", ")}</span><span>★ ${p.r} · ${p.rv} отзывов</span><span class="price">от ${money(p.p)}</span><label class="row" style="font-weight:400"><input type="checkbox" ${c?"checked":""} onchange="tc(${p.id})"> Сравнить</label><button class="btn sm" onclick="openP(${p.id})">Подробнее</button></div></article>`}
+function cmpBar(){return S.cmp.length?`<div class="bar2"><span>Выбрано для сравнения: ${S.cmp.length}</span><span class="row"><button class="btn sm" onclick="${S.cmp.length>1?"go('compare')":"toast('Выберите минимум 2 места')"}">Сравнить</button><button class="btn sm alt" style="color:#fff;border-color:#fff" onclick="S.cmp=[];render()">Очистить</button></span></div>`:""}
+function tf(id){const i=S.fav.indexOf(id);i<0?S.fav.push(id):S.fav.splice(i,1);save();toast(i<0?"Добавлено в избранное":"Убрано из избранного");render(true)}
+function tc(id){const i=S.cmp.indexOf(id);i<0?S.cmp.push(id):S.cmp.splice(i,1);render(true)}
+function openP(id){S.cur=id;go("place");if(location.hash=="#place")render()}
+function chips(arr,sel,fn){return arr.map(x=>`<button type="button" class="chip ${sel.includes(x)?"on":""}" aria-pressed="${sel.includes(x)}" onclick="${fn}('${x}')">${x}</button>`).join("")}
+const V={
+home(){return `<section class="hero"><h1>Куда поехать? Подберём за 3 шага</h1><p>Укажите бюджет, даты и состав группы — покажем подходящие места и отправим к партнёру для бронирования.</p><button class="btn big" onclick="go('quiz')">Подобрать место отдыха</button>
+<form class="search" onsubmit="event.preventDefault();S.srch=this.q.value;S.cat='Все';S.ctry='Все';S.coll='';go('catalog');render()"><input name="q" aria-label="Поиск" placeholder="Страна, город или курорт"><button class="btn">Найти</button></form></section>
+<h2>Готовые подборки</h2><div class="row">${Object.keys(COLL).map(k=>`<button class="btn alt" onclick="S.coll='${k}';S.cat='Все';S.srch='';go('catalog');render()">${k}</button>`).join("")}</div>
+<h2>Категории</h2><div class="row">${TYPES.map(t=>`<button class="chip" onclick="S.cat='${t}';S.coll='';S.srch='';go('catalog');render()">${t}</button>`).join("")}</div>
+<h2>Лучшее время для поездки</h2><div class="grid">${MAYB.map(m=>`<div class="box"><h3>${m[0]}</h3><p class="mut">${m[1]}</p><button class="btn sm" onclick="go('calendar')">Подобрать</button></div>`).join("")}</div>`},
+quiz(){const q=S.q;return `<h1>Подбор места отдыха</h1><div class="steps"><span>1. Предпочтения</span><span>2. Кто едет</span><span>3. Даты и бюджет</span></div>
+<fieldset><legend>Предпочтения</legend><p>Тип отдыха</p><div class="row">${chips(TYPES,q.types,"qt")}</div><p>Интересы</p><div class="row">${chips(INTS,q.ints,"qi")}</div></fieldset>
+<fieldset><legend>Кто едет</legend><div class="row"><b>Взрослые</b><span class="cnt"><button aria-label="Меньше взрослых" onclick="qa('ad',-1)">−</button><b>${q.ad}</b><button aria-label="Больше взрослых" onclick="qa('ad',1)">+</button></span>
+<b>Дети</b><span class="cnt"><button aria-label="Меньше детей" onclick="qa('k',-1)">−</button><b>${q.kids.length}</b><button aria-label="Больше детей" onclick="qa('k',1)">+</button></span></div>
+<div class="row">${q.kids.map((a,i)=>`<label>Возраст ребёнка ${i+1}<br><input type="number" min="0" max="17" value="${a}" style="width:90px" onchange="S.q.kids[${i}]=+this.value"></label>`).join("")}</div></fieldset>
+<fieldset><legend>Даты и бюджет</legend><div class="f2"><div><label for="fr">Город вылета</label><select id="fr" onchange="S.q.from=this.value">${CITIES.map(c=>`<option ${c==q.from?"selected":""}>${c}</option>`).join("")}</select></div>
+<div><label for="d1">Дата начала</label><input id="d1" type="date" value="${q.d1}" onchange="S.q.d1=this.value"></div><div><label for="d2">Дата конца</label><input id="d2" type="date" value="${q.d2}" onchange="S.q.d2=this.value"></div></div>
+<label>Бюджет: <b id="bl">${money(q.b1)} – ${money(q.b2)}</b></label><div class="row"><input type="range" aria-label="Бюджет от" min="20000" max="250000" step="5000" value="${q.b1}" oninput="qb(0,this)"><input type="range" aria-label="Бюджет до" min="20000" max="250000" step="5000" value="${q.b2}" oninput="qb(1,this)"></div></fieldset>
+<div class="row"><button class="btn alt" onclick="S.q={types:[],ints:[],ad:2,kids:[],from:'Рязань',d1:'',d2:'',b1:30000,b2:120000};render()">Сбросить</button><button class="btn big" onclick="S.f.b=S.q.b2;go('results')">Подобрать места</button></div>`},
+results(){const q=S.q;return `<h1>Результаты подбора</h1><div class="box">Вылет: <b>${q.from}</b> · Взрослых: <b>${q.ad}</b> · Детей: <b>${q.kids.length}</b> · Бюджет: <b>${money(q.b1)} – ${money(q.b2)}</b>${q.types.length?` · Тип: <b>${q.types.join(", ")}</b>`:""}${q.d1?` · Даты: <b>${q.d1} – ${q.d2||"…"}</b>`:""}</div>
+<div class="box f2"><div><label>Бюджет до: <b id="fb">${money(S.f.b)}</b></label><input type="range" min="20000" max="250000" step="5000" value="${S.f.b}" oninput="S.f.b=+this.value;$('#fb').textContent=money(+this.value);list()"></div>
+<div><label for="c1">Климат</label><select id="c1" onchange="S.f.cl=this.value;list()">${["","тёплый","умеренный","холодный"].map(x=>`<option value="${x}" ${S.f.cl==x?"selected":""}>${x||"Любой"}</option>`).join("")}</select></div>
+<div><label for="c2">Время перелёта</label><select id="c2" onchange="S.f.fl=this.value;list()">${[["","Любое"],["3","до 3 часов"],["5","до 5 часов"]].map(x=>`<option value="${x[0]}" ${S.f.fl==x[0]?"selected":""}>${x[1]}</option>`).join("")}</select></div>
+<div><label for="c3">Сезон</label><select id="c3" onchange="S.f.se=this.value;list()">${["","весна","лето","осень","зима"].map(x=>`<option value="${x}" ${S.f.se==x?"selected":""}>${x||"Любой"}</option>`).join("")}</select></div>
+<label class="row"><input type="checkbox" ${S.f.vz?"checked":""} onchange="S.f.vz=this.checked;list()"> Виза не нужна</label></div><div id="list"></div>`},
+catalog(){const cs=[...new Set(P.map(p=>p.c))];return `<h1>Каталог и подборки</h1><form class="search" onsubmit="event.preventDefault();S.srch=this.q.value;S.coll='';render()"><input name="q" aria-label="Поиск" value="${esc(S.srch)}" placeholder="Поиск по названию, стране, типу"><button class="btn">Найти</button></form>
+<h3 style="margin-top:16px">Подборки</h3><div class="row">${Object.keys(COLL).map(k=>`<button class="chip ${S.coll==k?"on":""}" onclick="S.coll=S.coll=='${k}'?'':'${k}';render()">${k}</button>`).join("")}</div>
+<h3 style="margin-top:16px">Категории</h3><div class="row">${["Все",...TYPES].map(t=>`<button class="chip ${S.cat==t?"on":""}" onclick="S.cat='${t}';render()">${t}</button>`).join("")}</div>
+<h3 style="margin-top:16px">Страны</h3><div class="row">${["Все",...cs].map(t=>`<button class="chip ${S.ctry==t?"on":""}" onclick="S.ctry='${t}';render()">${t}</button>`).join("")}</div><div id="list" style="margin-top:16px"></div>`},
+place(){const p=P.find(x=>x.id==S.cur),f=S.fav.includes(p.id);return `<button class="btn sm alt" onclick="history.back()">← Назад</button><div class="pic" style="background:linear-gradient(135deg,${p.g});height:220px;border-radius:16px;margin:12px 0;font-size:90px;cursor:default" role="img" aria-label="${p.n}">${p.e}</div>
+<h1>${p.n}, ${p.c}</h1><p><b>★ ${p.r}</b> · ${p.rv} отзывов · <span class="price">от ${money(p.p)}</span></p><p>${p.d}</p>
+<div class="grid"><div class="box"><b>Лучший сезон</b><br>${p.s}</div><div class="box"><b>Время перелёта</b><br>${p.f} ч</div><div class="box"><b>Виза</b><br>${p.v?"нужна":"не нужна"}</div><div class="box"><b>Температура воды</b><br>${p.w}</div></div>
+<div class="row" style="margin:16px 0"><a class="btn big" href="https://example.com/booking?place=${p.id}" target="_blank" rel="noopener">Забронировать у партнёра</a><button class="btn alt" onclick="tf(${p.id})">${f?"♥ В избранном":"♡ В избранное"}</button><button class="btn alt" onclick="tc(${p.id});toast('Список сравнения: '+S.cmp.length)">Сравнить</button></div>
+<h2>Отзывы</h2>${REV.map(r=>`<div class="box"><b>${r[0]}</b> ★ 5<br>${r[1]}</div>`).join("")}`+cmpBar()},
+fav(){const L=S.ftab=="Избранное"?S.fav:S.wish;return `<h1>Избранное и список желаний</h1><div class="tabs">${["Избранное","Список желаний"].map(t=>`<button class="chip ${S.ftab==t?"on":""}" onclick="S.ftab='${t}';render()">${t}</button>`).join("")}</div>
+${L.length?L.map(id=>{const p=P.find(x=>x.id==id);return `<div class="box row sp"><span><b>${p.e} ${p.n}</b> <span class="mut">${p.c} · от ${money(p.p)}</span></span><span class="row"><button class="btn sm" onclick="openP(${id})">Открыть</button><button class="btn sm alt" aria-label="Удалить ${p.n}" onclick="rm(${id})">✕</button></span></div>`}).join(""):`<div class="box">Здесь пока пусто. ${S.ftab=="Избранное"?"Нажмите «♡» на карточке места.":"Добавьте места из избранного."}</div>`}
+${S.ftab=="Список желаний"?"":`<button class="btn alt" onclick="S.wish=[...new Set([...S.wish,...S.fav])];save();toast('Места добавлены в список желаний')">Перенести всё в список желаний</button>`}
+<h2>Поделиться списком желаний</h2><div class="box row"><input id="lnk" readonly value="https://otdohni.example/wish/${btoa(S.wish.join(",")||"0").replace(/=/g,"")}" style="flex:1;min-width:220px" aria-label="Ссылка"><button class="btn" onclick="cp()">Копировать ссылку</button></div>`},
+compare(){const L=S.cmp.map(i=>P.find(p=>p.id==i));if(L.length<2)return `<h1>Сравнение мест</h1><div class="box">Выберите минимум 2 места в каталоге или в результатах.</div><button class="btn" onclick="go('catalog')">Перейти в каталог</button>`;
+const R=[["Страна",p=>p.c],["Цена",p=>"от "+money(p.p)],["Оценка",p=>"★ "+p.r+" ("+p.rv+")"],["Климат",p=>p.cl],["Лучший сезон",p=>p.s],["Перелёт",p=>p.f+" ч"],["Виза",p=>p.v?"нужна":"не нужна"],["Тип отдыха",p=>p.t.join(", ")]];
+return `<h1>Сравнение мест</h1><div class="tw"><table><tr><th></th>${L.map(p=>`<th>${p.e} ${p.n}</th>`).join("")}</tr>${R.map(r=>`<tr><th>${r[0]}</th>${L.map(p=>`<td>${r[1](p)}</td>`).join("")}</tr>`).join("")}</table></div><p><button class="btn alt" onclick="S.cmp=[];go('catalog')">Очистить сравнение</button></p>`},
+login(){const r=S.reg;return `<h1>${r?"Регистрация":"Вход"}</h1><form class="box" style="max-width:420px" onsubmit="event.preventDefault();auth(this)">${r?`<label for="nm">Имя</label><input id="nm" name="nm" required>`:""}<label for="em">Электронная почта</label><input id="em" name="em" type="email" required><label for="pw">Пароль (от 6 символов)</label><input id="pw" name="pw" type="password" minlength="6" required><p><button class="btn big">${r?"Зарегистрироваться":"Войти"}</button></p><button type="button" class="btn alt sm" onclick="S.reg=!S.reg;render()">${r?"Уже есть аккаунт? Войти":"Нет аккаунта? Зарегистрироваться"}</button></form><p class="mut">Подбор, каталог и карточки доступны без входа.</p>`},
+calendar(){return `<h1>Календарь поездок и напоминания</h1>${S.trips.map((t,i)=>`<div class="box row sp"><span><b>${esc(t.d)}</b> — ${esc(t.n)}<br><span class="mut">Для: ${esc(t.who)}</span></span><span class="row"><label class="row" style="margin:0;font-weight:400"><input type="checkbox" ${t.on?"checked":""} onchange="S.trips[${i}].on=this.checked;save();render()"> Напомнить за <input type="number" min="1" max="60" value="${t.days}" style="width:76px" aria-label="дней" onchange="S.trips[${i}].days=+this.value;save()"> дн.</label><button class="btn sm" onclick="go('quiz')">Подобрать</button></span></div>`).join("")}
+<h2>Лучшие сезоны</h2><div class="grid">${MAYB.map(m=>`<div class="box"><b>${m[0]}</b><br><span class="mut">${m[1]}</span></div>`).join("")}</div>
+<h2>Добавить поездку</h2><form class="box f2" onsubmit="event.preventDefault();addTrip(this)"><div><label for="td">Дата</label><input id="td" name="d" type="date" required></div><div><label for="tn">Название</label><input id="tn" name="n" required></div><div><label for="tw">Для кого</label><input id="tw" name="w" value="Семья"></div><div style="align-self:end"><button class="btn">Добавить поездку</button></div></form>`},
+cabinet(){const T=["Профили путешественников","История поездок","Мои данные"];return `<h1>Личный кабинет</h1><div class="tabs">${T.map(t=>`<button class="chip ${S.ctab==t?"on":""}" onclick="S.ctab='${t}';render()">${t}</button>`).join("")}</div>`+(S.ctab==T[0]?`<div class="grid">${S.prof.map((p,i)=>`<div class="box"><h3>${esc(p.n)}</h3><p class="mut">Взрослых: ${p.ad}, детей: ${p.kids.length}${p.ints.length?"<br>Интересы: "+esc(p.ints.join(", ")):""}</p><div class="row"><button class="btn sm" onclick="useP(${i})">Подобрать</button><button class="btn sm alt" onclick="editP(${i})">Изменить</button></div></div>`).join("")}</div><p><button class="btn" onclick="addP()">Добавить профиль</button></p>`:S.ctab==T[1]?`<h3>Недавние поездки</h3>${S.hist.map(h=>`<div class="box">${esc(h)}</div>`).join("")}<p class="mut">Эти места мы не будем предлагать повторно в первую очередь.</p>`:`<div class="box"><b>Имя:</b> ${esc(S.user?.name||"")}<br><b>Почта:</b> ${esc(S.user?.email||"")}</div><button class="btn alt" onclick="S.user=null;save();toast('Вы вышли');go('home')">Выйти</button>`)}
+};
+function match(p){const q=S.q,f=S.f;return p.p<=f.b&&p.p>=q.b1*0.4&&(!q.types.length||p.t.some(t=>q.types.includes(t)))&&(!f.cl||p.cl==f.cl)&&(!f.fl||p.f<=+f.fl)&&(!f.vz||!p.v)&&(!f.se||p.s==f.se)}
+function list(){const el=$("#list");if(!el)return;const h=location.hash.slice(1);let L;
+ if(h=="results"){L=P.filter(match);if(S.q.kids.length)L.sort((a,b)=>b.t.includes("семейный")-a.t.includes("семейный"))}
+ else{const s=S.srch.toLowerCase();L=P.filter(p=>(S.cat=="Все"||p.t.includes(S.cat))&&(S.ctry=="Все"||p.c==S.ctry)&&(!S.coll||COLL[S.coll](p))&&(!s||(p.n+p.c+p.t.join(" ")).toLowerCase().includes(s)))}
+ el.innerHTML=(L.length?`<p class="mut">Найдено мест: ${L.length}</p><div class="grid">${L.map(card).join("")}</div>`:`<div class="box">Ничего не нашли. Расширьте бюджет или уберите часть фильтров.</div>`)+cmpBar()}
+function qt(x){const a=S.q.types,i=a.indexOf(x);i<0?a.push(x):a.splice(i,1);render()}
+function qi(x){const a=S.q.ints,i=a.indexOf(x);i<0?a.push(x):a.splice(i,1);render()}
+function qa(k,d){const q=S.q;if(k=="ad")q.ad=Math.max(1,Math.min(9,q.ad+d));else d>0?q.kids.length<6&&q.kids.push(5):q.kids.pop();render()}
+function qb(i,el){const q=S.q;q[i?"b2":"b1"]=+el.value;if(q.b1>q.b2){if(i)q.b1=q.b2;else q.b2=q.b1;render();return}$("#bl").textContent=money(q.b1)+" – "+money(q.b2)}
+function rm(id){const k=S.ftab=="Избранное"?"fav":"wish";S[k]=S[k].filter(x=>x!=id);save();render()}
+function cp(){const i=$("#lnk");i.select();try{navigator.clipboard.writeText(i.value)}catch(e){document.execCommand("copy")}toast("Ссылка скопирована")}
+function auth(f){const e=f.em.value;S.user={name:f.nm?f.nm.value:e.split("@")[0],email:e};save();toast("Добро пожаловать!");go("cabinet")}
+function addTrip(f){S.trips.push({d:f.d.value,n:f.n.value,who:f.w.value,on:false,days:7});S.trips.sort((a,b)=>a.d<b.d?-1:1);save();toast("Поездка добавлена");render()}
+function useP(i){const p=S.prof[i];Object.assign(S.q,{ad:p.ad,kids:[...p.kids],ints:[...p.ints]});go("quiz")}
+function addP(){const n=prompt("Название профиля, например «Мы с мамой»");if(n){S.prof.push({n,ad:2,kids:[],ints:[]});save();render()}}
+function editP(i){const n=prompt("Новое название профиля",S.prof[i].n);if(n){S.prof[i].n=n;save();render()}}
+function render(keep){const h=location.hash.slice(1)||"home",v=V[h]?h:"home";
+ if((v=="cabinet")&&!S.user){go("login");return}
+ $("#nav").innerHTML=NAV.map(n=>`<a href="#${n[0]}" class="${n[0]==v?"on":""}">${n[1]}</a>`).join("");
+ $("#auth").innerHTML=S.user?`<a class="btn sm" style="background:var(--teal);color:#0b2233" href="#cabinet">${esc(S.user.name)}</a>`:`<a class="btn sm" style="background:var(--teal);color:#0b2233" href="#login" onclick="S.reg=false">Войти</a><a class="btn sm alt" style="color:#fff;border-color:#fff" href="#login" onclick="S.reg=true">Регистрация</a>`;
+ const y=scrollY;$("#app").innerHTML=V[v]();list();document.title=v=="home"?"Отдохни — подбор мест отдыха":"Отдохни";keep?scrollTo(0,y):scrollTo(0,0)}
+addEventListener("hashchange",()=>render());render();
+</script></body></html>
