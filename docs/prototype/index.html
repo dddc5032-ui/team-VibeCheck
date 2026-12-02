@@ -1,3 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Отдохни — подбор мест отдыха</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f9fb;--card:#fff;--ink:#12273d;--mut:#4a5f73;--navy:#12355b;--teal:#6ccfdd;--tealD:#0b6f80;--line:#cfdde6;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1b29;--card:#162a3d;--ink:#e8f1f7;--mut:#a9bccb;--navy:#8fd9e6;--tealD:#7bdcea;--line:#2c4358;--on:#0e1b29}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Onest,system-ui,sans-serif}
+header{background:var(--navy);color:var(--on);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.bar{max-width:1100px;margin:auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.logo{font-weight:800;font-size:24px;color:var(--on);text-decoration:none;margin-right:auto}
+nav a{color:var(--on);text-decoration:none;padding:8px 6px;font-weight:600;border-bottom:3px solid transparent}nav a.on,nav a:hover{border-color:var(--teal)}
+main{max-width:1100px;margin:auto;padding:20px 16px 60px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:.2em 0}h2{font-size:26px;margin:1.4em 0 .5em}h3{margin:.2em 0}
+.btn{display:inline-block;background:var(--tealD);color:#fff;border:0;border-radius:12px;padding:14px 22px;font:600 18px Onest,sans-serif;cursor:pointer;text-decoration:none}
+.btn.big{font-size:22px;padding:18px 30px}.btn.alt{background:transparent;color:var(--tealD);border:2px solid var(--tealD)}.btn.sm{padding:8px 14px;font-size:16px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .hero{background:linear-gradient(120deg,var(--navy),#1d6a85);color:#fff;border-radius:20px;padding:36px 28px}
 .hero .btn{background:var(--teal);color:#0b2233}
 input,select{font:inherit;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);max-width:100%}
